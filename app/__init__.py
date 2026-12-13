@@ -5,14 +5,20 @@ from app.routes import main
 
 
 def create_app(test_config=None):
-    app = Flask(__name__)
+    app = Flask(
+        __name__,
+        template_folder="../templates",
+        static_folder="../static"
+    )
 
     app.config["SECRET_KEY"] = os.environ.get(
-        "SECRET_KEY", "student-management-secret"
+        "SECRET_KEY",
+        "student-management-secret"
     )
 
     app.config["DATABASE"] = os.environ.get(
-        "DATABASE_PATH", "students.db"
+        "DATABASE_PATH",
+        "students.db"
     )
 
     if test_config:
